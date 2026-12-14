@@ -108,7 +108,7 @@ format.dpl_qaqc <- function(x, ...) {
   lines <- c(
     rule,
     sprintf("QUALITY ASSURANCE AND CONTROL       cofechar %s       %s", st$version, st$date),
-    rule,
+    strrep("-", 100L),            # not "=": dpl_print_pdf() breaks pages at "=" rules
     sprintf("  %d series, %d-%d, %d rings.   Checks: %s%s",
             nrow(sp), min(sp$first), max(sp$last), sum(sp$n),
             paste(st$checks, collapse = ", "),
