@@ -12,6 +12,7 @@ dpl_kinship(
   window = 8L,
   coverage = 0.9,
   remeas_r = 0.9,
+  remeas_width = 0.06,
   kin_z = 3,
   quiet = FALSE
 )
@@ -38,6 +39,11 @@ copy}.}
 \item{remeas_r}{Numeric (default \code{0.9}). Lag-0 correlation of log
 differences above which a pair is a remeasurement.}
 
+\item{remeas_width}{Numeric (default \code{0.06}). Largest median
+absolute log ratio of widths, ring by ring, for a remeasurement: about
+6\%. Measuring noise of 0.01-0.02 mm on Fitzroya rings gives 3-5\%; two
+radii of one tree in a high-signal collection differ by 7-30\%.}
+
 \item{kin_z}{Numeric (default \code{3}). Robust z-score above which a pair
 is a possible same tree.}
 
@@ -50,6 +56,8 @@ Invisibly, an object of class \code{"dpl_kinship"}: a list with
     \code{a}, \code{b}, \code{n} (shared years), \code{r_raw},
     \code{r_dlog} (lag 0), \code{z}, \code{best_lag}, \code{r_best},
     \code{same_tree} (from \code{tree_fun}, else \code{NA}),
+    \code{width_diff} (median absolute log width ratio, for pairs
+    correlating above \code{remeas_r}),
     \code{relation}, and for copies \code{lag}, \code{scale},
     \code{coverage}. \code{lag} is the number of years to add to the dates
     of \code{b} to line it up with \code{a}.}
@@ -95,13 +103,25 @@ near-constant rings can repeat by chance, and a pair must share at least
 the age trend. For every pair the correlation is computed at lag 0 and at
 shifts up to \code{lag_max} years.
 \describe{
-  \item{\code{remeasurement}}{r of at least \code{remeas_r} at lag 0 with
-    a median width ratio between 2/3 and 3/2, without being a copy: the
-    same radius measured twice. \code{shifted remeasurement} when the best
-    lag is not 0: the same sample, dated differently.}
+  \item{\code{remeasurement}}{r of at least \code{remeas_r} at lag 0
+    \emph{and} widths that match ring by ring within \code{remeas_width}
+    (median absolute log ratio), without being a copy: the same radius
+    measured twice. \code{shifted remeasurement} when the best lag is not
+    0: the same sample, dated differently. The width test matters in
+    species with a strong common signal, where two radii of one tree
+    correlate above 0.9 but differ in width through eccentricity; such
+    pairs are reported as \code{possible same tree}, and as a warning when
+    their tree IDs differ.}
   \item{\code{possible same tree}}{A correlation extreme within this
-    collection: its robust z-score, Fisher-transformed r minus the median
-    over all pairs, divided by their MAD, is at least \code{kin_z}.}
+    collection: its z-score is at least \code{kin_z}. The score is the
+    Fisher-transformed r minus its median over all pairs, divided by the
+    square root of the real variation between pairs (from the MAD, less
+    the typical sampling variance) plus this pair's own sampling variance,
+    \eqn{1/(n-3)}. Short overlaps therefore need a higher r: in a large
+    collection with a strong common signal, short series otherwise reach
+    r = 0.9 with many trees by chance. A pair is a warning rather than a
+    note when its tree IDs differ, r is at least \code{remeas_r} and the
+    widths are within a factor of 2 ring by ring.}
 }
 
 The kin threshold is relative on purpose. Two radii of one tree correlate

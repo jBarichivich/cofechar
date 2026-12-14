@@ -117,6 +117,7 @@ format.dpl_qaqc <- function(x, ...) {
             cnt("error"), if (cnt("error") == 1) "" else "s",
             cnt("warning"), if (cnt("warning") == 1) "" else "s",
             cnt("note"), if (cnt("note") == 1) "" else "s"),
+    if (!is.null(x$kinship)) .kin_chance_line(x$kinship$pairs, x$kinship$settings$kin_z),
     "")
   if (nrow(f)) {
     tab <- table(factor(f$check, levels = unique(f$check)))

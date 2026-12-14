@@ -42,34 +42,44 @@ series in the wrong unit, and series too short to crossdate.
 \details{
 \describe{
   \item{\code{VAL_NEGATIVE}}{(error) A negative width.}
-  \item{\code{VAL_ZERO}, \code{VAL_ZERO_RUN}}{(note, warning) A zero is a
-    locally absent ring and is legitimate; a run of \code{zero_run} or
-    more is worth a look.}
+  \item{\code{VAL_ZERO}, \code{VAL_ZERO_RUN}}{A zero is a locally absent
+    ring and is legitimate: isolated zeros are listed in one note per
+    series. A run of \code{zero_run} or more is a warning, one by one.}
   \item{\code{VAL_REPEAT}}{A run of \code{run_min} or more identical
     non-zero values: a stuck measuring stage, or values typed in by hand.
     A warning, or a note when the value is within five steps of the
     measuring resolution, where narrow rings repeat naturally.}
-  \item{\code{VAL_OUTLIER}, \code{VAL_EPISODE}, \code{VAL_END_RING}}{A ring
-    at least \code{outlier_fold} times wider or narrower than the running
-    median of its 11 neighbours, and extreme (robust z of at least
-    \code{outlier_z}) once what the other series do that year is
-    subtracted. Narrow or wide years shared by the stand cancel out; what
-    remains is specific to one series. An isolated ring is
-    \code{VAL_OUTLIER}: a warning when it is about 10 times off (a
-    misplaced decimal) or more, or at least 5 times \emph{wider} than its
-    neighbours (wide rings unique to one tree are rarely natural), and a
-    note otherwise (narrow rings unique to one tree often are natural). Flagged rings within 3
-    years of each other are one \code{VAL_EPISODE} (note): a growth change
-    in one tree, or a dating problem. A flagged first or last ring is
-    \code{VAL_END_RING} (note): often an incomplete outer ring. With fewer
-    than three series in a year, rings are judged against their own
-    series only.}
+  \item{\code{VAL_OUTLIER}, \code{VAL_NARROW}, \code{VAL_EPISODE},
+    \code{VAL_END_RING}}{A ring at least \code{outlier_fold} times wider or
+    narrower than the running median of its 11 neighbours, and extreme
+    (robust z of at least \code{outlier_z}) once what the other series do
+    that year is subtracted. Narrow or wide years shared by the stand cancel
+    out; what remains is specific to one series.
+    \itemize{
+      \item An isolated ring several times \emph{wider} than its neighbours
+        is \code{VAL_OUTLIER}, a warning from 5 times: wide rings unique
+        to one tree are rarely natural. Between about 7 and 14 times the
+        message names a misplaced decimal.
+      \item Isolated \emph{narrow} rings are listed in one
+        \code{VAL_NARROW} note per series. They are usually real
+        (suppression, or micro-rings in species that form them), and a
+        misplaced decimal in a narrow ring cannot be told from one.
+      \item Flagged rings within 3 years of each other, departing in the
+        same direction, are one \code{VAL_EPISODE} (note): a growth change
+        in one tree, or a dating problem.
+      \item A flagged first or last ring is \code{VAL_END_RING} (note):
+        often an incomplete outer ring.
+    }
+    With fewer than three series in a year, rings are judged against
+    their own series only.}
   \item{\code{VAL_GAP}}{(note) Missing values inside a series.}
-  \item{\code{VAL_SCALE}}{(warning) A series whose median width is at
-    least \code{scale_ratio} times above or below the median of the other
-    series. Series of one collection rarely differ by more than a factor of
-    2 or 3, so this is usually a unit error; when the ratio is within a
-    factor of about 2 of a power of ten, the message names it.}
+  \item{\code{VAL_SCALE}}{(warning) A series whose widths are at least
+    \code{scale_ratio} times above or below those of the other series
+    \emph{at the same ring age} (all series aligned at their first ring),
+    so that young, fast-growing trees are not mistaken for unit errors.
+    Series of one collection rarely differ by more than a factor of 2 or 3
+    at equal age, so this is usually a unit error; when the ratio is within
+    a factor of about 2 of a power of ten, the message names it.}
   \item{\code{VAL_SHORT}}{(note) Fewer than \code{min_length} rings.}
 }
 }

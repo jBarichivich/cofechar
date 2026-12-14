@@ -1,4 +1,4 @@
-# cofechar 1.0.0.9019 (development)
+# cofechar 1.0.0.9020 (development)
 
 ## Quality assurance and control
 
@@ -22,6 +22,23 @@
     under different tree IDs.
   dplR's `rwl.check()` compares each series with a master only, so none of
   these are visible to it.
+* Calibrated on a second, contrasting collection (ELA: 222 series, strong
+  common signal, micro-rings and locally absent rings):
+  - a remeasurement must also match ring by ring in width (`remeas_width`,
+    about 6%): in a high-signal collection two radii of one tree correlate
+    above 0.9 but differ through eccentricity;
+  - the kin z-score allows for overlap length (real between-pair variation
+    plus each pair's sampling variance), so short series no longer reach
+    "possible same tree" with many trees by chance; a cross-ID pair is a
+    warning only when its widths are within a factor of 2;
+  - reports state how many pairs pass `kin_z` against how many would by
+    chance among that many pairs;
+  - narrow rings unique to one tree are never warnings (micro-rings and
+    suppression are common, and a misplaced decimal in a narrow ring cannot
+    be told from them); they are listed once per series (`VAL_NARROW`), as
+    are isolated zero rings;
+  - the unit check compares series at equal ring age, so young fast-growing
+    trees are not mistaken for unit errors.
 * New `dpl_check_values()`: negative widths, zero rings and runs of zeros,
   runs of a repeated value, rings several-fold off their neighbours *and*
   unlike the other series that year (isolated rings, tree-specific episodes,
