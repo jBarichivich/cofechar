@@ -71,4 +71,5 @@
 #' @seealso \code{\link[dplR]{read.rwl}}, \code{\link[dplR]{detrend}}, \code{\link[dplR]{chron}}
 #'
 #' @keywords internal
+#' @importFrom stats setNames sd
 "_PACKAGE"

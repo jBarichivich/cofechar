@@ -18,7 +18,11 @@ library(cofechar)
 # Load the included Fitzroya cupressoides dataset
 # (Cerro Mirador, Alerce Costero, Barichivich 2005)
 mir_file <- system.file("extdata", "CL-MIR.rwl", package = "cofechar")
-rwl <- dpl_read_dec(mir_file, stop_val = -9999L, unit = "0.001mm")
+rwl <- dpl_read_dec(mir_file)   # unit from each series' stop code
+
+# Screen the measurements first: copies, remeasurements, unit errors, typos
+qc <- dpl_qaqc(rwl, tree_fun = function(id) sub("(T?[A-C])$", "", id))
+subset(qc$findings, severity != "note")
 
 # COFECHA quality control
 cof <- dpl_cof(rwl)

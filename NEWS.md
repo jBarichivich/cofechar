@@ -1,4 +1,33 @@
-# cofechar 1.0.0.9018 (development)
+# cofechar 1.0.0.9019 (development)
+
+## Quality assurance and control
+
+* New `dpl_qaqc()` runs the QA/QC checks on a collection and gathers their
+  findings into one table (check, severity, series, second series, years,
+  value, message) and one fixed-width report, printable with
+  `dpl_print_pdf()`. Severity is `error` (wrong as it stands), `warning`
+  (probably wrong) or `note` (unusual, often genuine).
+* New `dpl_kinship()` compares every pair of series:
+  - copies found by matching runs of ring-to-ring ratios, so one index finds
+    `identical` series, `shifted copy` (same values, other dates),
+    `rescaled copy` (e.g. one copy in 1/100 mm, the other in 1/1000 mm) and
+    `partial copy` at any offset;
+  - `remeasurement` and `shifted remeasurement` from the correlation of log
+    first differences at lags up to `lag_max`;
+  - `possible same tree` from a robust z-score of that correlation within the
+    collection, since how much closer radii of one tree correlate depends on
+    species and site (in CL-MIR: median r 0.49 for radii of one tree, 0.15
+    for different trees, with overlapping ranges);
+  - with `tree_fun`, radii of one tree that do not look related, and kin
+    under different tree IDs.
+  dplR's `rwl.check()` compares each series with a master only, so none of
+  these are visible to it.
+* New `dpl_check_values()`: negative widths, zero rings and runs of zeros,
+  runs of a repeated value, rings several-fold off their neighbours *and*
+  unlike the other series that year (isolated rings, tree-specific episodes,
+  incomplete first or last rings; a misplaced decimal is named), gaps,
+  series in another unit, and short series.
+
 
 ## Mixed-unit files
 
