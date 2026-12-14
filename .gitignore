@@ -6,3 +6,4 @@
 *.tar.gz
 inst/doc/
 Rplots.pdf
+tests/testthat/testthat-problems.rds
