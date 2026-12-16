@@ -1,4 +1,29 @@
-# cofechar 1.0.0.9020 (development)
+# cofechar 1.0.0.9021 (development)
+
+## Intra-annual bands
+
+* New `dpl_band_candidates()` finds pairs of "rings" that may be one ring
+  split by an intra-annual density band, for use while samples are being
+  measured. It works on a single sample with no master, and better with
+  dated series to compare with:
+  - **split score**: both rings narrower than the surrounding rings while
+    their sum fits them;
+  - **persistence**: an AR(2) model of the series predicts the following
+    rings better after one merged ring than after two (a real dry year is
+    carried forward by tree memory; a band is not);
+  - with other series: **shared** (the same pattern in many series is a dry
+    year of the stand) and a **master check** (does merging, and re-dating
+    the rings inside, improve the correlation with the other series?),
+    testing merges one at a time so that a single band gives one verdict.
+  Prints one line per place to check, with a plain verdict (`likely band`,
+  `check`, `weak`; `dry year?` and `real rings` hidden by default) and
+  what to do; `output_file` saves every score. Warns when a sample agrees
+  with the other series far less than they agree among themselves (a wrong
+  outer year). On ponderosa pine and Fitzroya with bands planted by
+  splitting real rings, about a third are found from the sample alone at
+  1.4-2.8 places to check per sample; with dated series most become
+  `likely band`.
+
 
 ## Quality assurance and control
 
